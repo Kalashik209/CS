@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMEGA GAMING ECOSYSTEM | ULTIMATE HUB</title>
+    
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&family=Roboto:wght@300;400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ========================================== -->
+    <!-- НАЧАЛО СЕКЦИИ CSS (СТИЛИ И ДИЗАЙН)         -->
+    <!-- ========================================== -->
+    <style>
+        /* --- 1. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ (DESIGN SYSTEM) --- */
+        :root {
+            /* Общие цвета */
+            --bg-dark: #050505;
+            --bg-panel: #121214;
+            --bg-card: #1c1c1f;
+            --text-main: #ffffff;
+            --text-muted: #888899;
+            --border: rgba(255, 255, 255, 0.08);
+            
+            /* Акценты игр */
+            --cs-color: #de9b35; 
+            --cs-bg: radial-gradient(circle at top right, #2a2315, #050505);
+            
+            --dota-color: #ff3c00; 
+            --dota-bg: radial-gradient(circle at top right, #2a0f0f, #050505);
+            
+            --rust-color: #cd412b; 
+            --rust-bg: radial-gradient(circle at top right, #2a1510, #050505);
+
+            --tlou-color: #4a6fa5; /* Холодный синий/серый */
+            --tlou-bg: radial-gradient(circle at top right, #1a202c, #050505);
+
+            --cp-color: #fcee0a; /* Желтый Киберпанк */
+            --cp-bg: radial-gradient(circle at top right, #2a2a0f, #050505);
+
+            /* UI Элементы */
+            --font-head: 'Orbitron', sans-serif;
+            --font-sub: 'Rajdhani', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+            --font-mono: 'Share Tech Mono', monospace;
+            
+            --shadow-glow: 0 0 20px rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; font-family: var(--font-sub); }
+
+        /* --- 2. SIDEBAR NAVIGATION --- */
+        .sidebar {
+            width: 80px;
+            background: var(--bg-panel);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            z-index: 100;
+            transition: width 0.3s;
+        }
+        .sidebar:hover { width: 260px; }
+        
+        .logo-area {
+            margin-bottom: 40px;
+            text-align: center;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .logo-icon {
+            font-size: 32px;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .logo-text {
+            font-family: var(--font-head);
+            font-weight: 900;
+            font-size: 20px;
+            opacity: 0;
+            transition: 0.2s;
+            background: linear-gradient(45deg, var(--cs-color), var(--dota-color), var(--cp-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .sidebar:hover .logo-text { opacity: 1; }
+
+        .nav-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+        .nav-item {
+            width: 100%;
+            padding: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            color: var(--text-muted);
+        }
+        .nav-item:hover, .nav-item.active {
+            color: var(--text-main);
+            background: rgba(255,255,255,0.03);
+        }
+        .nav-item i {
+            font-size: 24px;
+            width: 80px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .nav-text {
+            font-family: var(--font-sub);
+            font-weight: 700;
+            font-size: 18px;
+            text-transform: uppercase;
+            opacity: 0;
+            white-space: nowrap;
+            position: absolute;
+            left: 80px;
+            transition: 0.2s;
+        }
+        .sidebar:hover .nav-text { opacity: 1; }
+        
+        /* Цвета навигации */
+        .nav-item[data-game="cs2"]:hover, .nav-item[data-game="cs2"].active { color: var(--cs-color); border-left: 3px solid var(--cs-color); }
+        .nav-item[data-game="dota2"]:hover, .nav-item[data-game="dota2"].active { color: var(--dota-color); border-left: 3px solid var(--dota-color); }
+        .nav-item[data-game="rust"]:hover, .nav-item[data-game="rust"].active { color: var(--rust-color); border-left: 3px solid var(--rust-color); }
+        .nav-item[data-game="tlou"]:hover, .nav-item[data-game="tlou"].active { color: var(--tlou-color); border-left: 3px solid var(--tlou-color); }
+        .nav-item[data-game="cyberpunk"]:hover, .nav-item[data-game="cyberpunk"].active { color: var(--cp-color); border-left: 3px solid var(--cp-color); }
+
+        /* --- 3. MAIN CONTENT AREA --- */
+        .main-content {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-dark);
+        }
+
+        .top-bar {
+            height: 70px;
+            background: rgba(18, 18, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            z-index: 50;
+        }
+        .page-title {
+            font-family: var(--font-head);
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .user-stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .balance-pill {
+            background: rgba(255,255,255,0.05);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            font-family: var(--font-sub);
+            font-weight: 700;
+            color: #4caf50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-page {
+            position: absolute;
+            top: 70px; left: 0; width: 100%; height: calc(100% - 70px);
+            padding: 30px;
+            overflow-y: auto;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            transition: opacity 0.4s, transform 0.4s;
+            background-size: cover;
+            background-position: center;
+        }
+        .game-page.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+
+        /* --- 4. CS2 STYLES --- */
+        #page-cs2 { background: var(--cs-bg); }
+        .cs-header { text-align: center; margin-bottom: 40px; }
+        .cs-title { font-family: var(--font-head); font-size: 3rem; color: var(--cs-color); text-shadow: 0 0 20px rgba(222, 155, 53, 0.5); }
+        
+        .roulette-wrapper {
+            background: #000; border: 2px solid var(--cs-color); border-radius: 10px;
+            padding: 20px; margin-bottom: 40px; position: relative; overflow: hidden;
+            box-shadow: 0 0 30px rgba(222, 155, 53, 0.2);
+        }
+        .roulette-line {
+            position: absolute; top: 0; bottom: 0; left: 50%; width: 4px;
+            background: #fff; z-index: 10; transform: translateX(-50%);
+            box-shadow: 0 0 10px #fff;
+        }
+        .roulette-strip { display: flex; gap: 10px; transition: transform 5s cubic-bezier(0.15, 0.9, 0.3, 1); }
+        .cs-card {
+            min-width: 140px; height: 140px; background: #1a1a1a;
+            border-bottom: 4px solid #555; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; position: relative;
+        }
+        .cs-card img { width: 100px; height: 80px; object-fit: contain; }
+        .cs-card.rare-blue { border-color: #4b69ff; }
+        .cs-card.rare-purple { border-color: #8847ff; }
+        .cs-card.rare-pink { border-color: #d32ce6; }
+        .cs-card.rare-red { border-color: #eb4b4b; }
+        .cs-card.rare-gold { border-color: #e4ae39; }
+
+        .skins-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .skin-item {
+            background: var(--bg-card); padding: 15px; border-radius: 8px;
+            text-align: center; transition: 0.3s; border: 1px solid transparent;
+        }
+        .skin-item:hover { transform: translateY(-5px); border-color: var(--cs-color); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .skin-item img { width: 100%; height: 120px; object-fit: contain; margin-bottom: 10px; }
+        .skin-name { font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+        .skin-price { color: var(--cs-color); font-family: var(--font-sub); font-size: 18px; }
+
+        /* --- 5. DOTA 2 STYLES --- */
+        #page-dota2 { background: var(--dota-bg); }
+        .dota-title { color: var(--dota-color); font-family: var(--font-head); font-size: 3rem; text-align: center; margin-bottom: 30px; }
+        
+        .heroes-filters { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; }
+        .filter-btn {
+            background: rgba(0,0,0,0.5); color: #fff; padding: 10px 20px;
+            border: 1px solid var(--border); border-radius: 4px;
+            text-transform: uppercase; font-weight: 700; transition: 0.3s;
+        }
+        .filter-btn:hover, .filter-btn.active { background: var(--dota-color); border-color: var(--dota-color); }
+
+        .heroes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+        .hero-card {
+            aspect-ratio: 3/4; background: #000; border-radius: 4px;
+            overflow: hidden; position: relative; cursor: pointer;
+            border: 2px solid transparent; transition: 0.3s;
+        }
+        .hero-card:hover { border-color: var(--dota-color); transform: scale(1.05); z-index: 10; }
+        .hero-card img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-attr {
+            position: absolute; bottom: 10px; right: 10px; width: 20px; height: 20px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px;
+        }
+        .attr-str { background: #ec3d06; } .attr-agi { background: #26e030; }
+        .attr-int { background: #00d9f6; } .attr-univ { background: #fff; color: #000; }
+
+        /* --- 6. RUST STYLES --- */
+        #page-rust { background: var(--rust-bg); }
+        .rust-title { color: var(--rust-color); font-family: var(--font-head); font-size: 3rem; text-align: center; margin-bottom: 30px; }
+        
+        .rust-interface { display: flex; gap: 20px; height: calc(100vh - 200px); }
+        .rust-tools {
+            width: 250px; background: rgba(0,0,0,0.6); padding: 20px;
+            border-radius: 8px; display: flex; flex-direction: column; gap: 10px;
+        }
+        .tool-item {
+            background: #2a2a2a; padding: 15px; border: 1px solid #444;
+            border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.2s;
+        }
+        .tool-item:hover, .tool-item.selected { background: #3a3a3a; border-color: var(--rust-color); }
+        .tool-item i { color: var(--rust-color); font-size: 20px; }
+        
+        .rust-grid-container {
+            flex: 1; background: rgba(0,0,0,0.3); border: 2px solid #444;
+            position: relative; overflow: auto; display: grid;
+            grid-template-columns: repeat(20, 40px); grid-template-rows: repeat(20, 40px); gap: 1px;
+        }
+        .grid-cell {
+            background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer; transition: 0.1s;
+        }
+        .grid-cell:hover { background: rgba(255,255,255,0.1); }
+        .grid-cell.foundation { background: #5d4037; border-color: #3e2723; }
+        .grid-cell.wall { background: #795548; border-color: #4e342e; }
+        .grid-cell.doorway { background: #3e2723; border: 2px dashed #8d6e63; }
+        .grid-cell.turret { background: #212121; border: 2px solid var(--rust-color); border-radius: 50%; margin: 5px; }
+
+        /* --- 7. THE LAST OF US STYLES --- */
+        #page-tlou { background: var(--tlou-bg); }
+        .tlou-title { color: var(--tlou-color); font-family: var(--font-head); font-size: 3rem; text-align: center; margin-bottom: 30px; }
+        
+        .tlou-game-area {
+            max-width: 800px; margin: 0 auto; background: rgba(0,0,0,0.5);
+            padding: 30px; border-radius: 10px; border: 1px solid var(--tlou-color);
+            text-align: center;
+        }
+        .tlou-stats { display: flex; justify-content: space-around; margin-bottom: 20px; font-family: var(--font-mono); }
+        .tlou-log {
+            height: 200px; background: #000; border: 1px solid #333;
+            padding: 15px; text-align: left; overflow-y: auto;
+            font-family: var(--font-mono); font-size: 14px; color: #ccc;
+            margin-bottom: 20px;
+        }
+        .tlou-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .tlou-btn {
+            background: #2c3e50; color: #fff; padding: 15px;
+            border: 1px solid var(--tlou-color); font-family: var(--font-head);
+            transition: 0.2s;
+        }
+        .tlou-btn:hover { background: var(--tlou-color); color: #000; }
+
+        /* --- 8. CYBERPUNK STYLES --- */
+        #page-cyberpunk { background: var(--cp-bg); }
+        .cp-title { color: var(--cp-color); font-family: var(--font-head); font-size: 3rem; text-align: center; margin-bottom: 30px; text-shadow: 2px 2px 0px #f00; }
+        
+        .hack-terminal {
+            max-width: 900px; margin: 0 auto; background: #000;
+            border: 2px solid var(--cp-color); padding: 20px;
+            font-family: var(--font-mono); color: var(--cp-color);
+            box-shadow: 0 0 20px rgba(252, 238, 10, 0.2);
+        }
+        .hack-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+            margin-top: 20px;
+        }
+        .hex-btn {
+            background: #111; border: 1px solid #333; color: #fff;
+            padding: 15px; font-size: 18px; cursor: pointer;
+            transition: 0.1s;
+        }
+        .hex-btn:hover { background: #333; }
+        .hex-btn.active { background: var(--cp-color); color: #000; box-shadow: 0 0 10px var(--cp-color); }
+        .hex-btn.solved { background: #0f0; color: #000; border-color: #0f0; }
+        .hex-btn.wrong { background: #f00; color: #fff; border-color: #f00; }
+
+        /* --- 9. MODALS & TOASTS --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+            z-index: 1000; display: none; justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--bg-panel); border: 1px solid var(--border);
+            padding: 30px; border-radius: 10px; max-width: 500px; width: 90%;
+            position: relative; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .close-modal {
+            position: absolute; top: 15px; right: 15px;
+            color: var(--text-muted); font-size: 20px; cursor: pointer;
+        }
+        .close-modal:hover { color: #fff; }
+
+        .toast-container {
+            position: fixed; bottom: 30px; right: 30px; z-index: 2000;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .toast {
+            background: var(--bg-panel); border-left: 4px solid var(--text-main);
+            padding: 15px 25px; border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex; align-items: center; gap: 15px;
+            min-width: 300px; animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .toast.success { border-color: #4caf50; }
+        .toast.error { border-color: #f44336; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+    </style>
+    <!-- КОНЕЦ СЕКЦИИ CSS -->
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo-area">
+            <i class="fas fa-gamepad logo-icon"></i>
+            <div class="logo-text">OMEGA</div>
+        </div>
+        <div class="nav-items">
+            <div class="nav-item active" data-game="cs2" onclick="switchGame('cs2')">
+                <i class="fas fa-crosshairs"></i>
+                <span class="nav-text">CS 2</span>
+            </div>
+            <div class="nav-item" data-game="dota2" onclick="switchGame('dota2')">
+                <i class="fas fa-dragon"></i>
+                <span class="nav-text">Dota 2</span>
+            </div>
+            <div class="nav-item" data-game="rust" onclick="switchGame('rust')">
+                <i class="fas fa-hammer"></i>
+                <span class="nav-text">Rust</span>
+            </div>
+            <div class="nav-item" data-game="tlou" onclick="switchGame('tlou')">
+                <i class="fas fa-virus"></i>
+                <span class="nav-text">TLOU</span>
+            </div>
+            <div class="nav-item" data-game="cyberpunk" onclick="switchGame('cyberpunk')">
+                <i class="fas fa-microchip"></i>
+                <span class="nav-text">Cyberpunk</span>
+            </div>
+            <div class="nav-item" data-game="inventory" onclick="switchGame('inventory')">
+                <i class="fas fa-box-open"></i>
+                <span class="nav-text">Инвентарь</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="page-title" id="page-title">COUNTER-STRIKE 2</div>
+            <div class="user-stats">
+                <div class="balance-pill">
+                    <i class="fas fa-coins"></i> <span id="user-balance">10000</span>
+                </div>
+                <div style="width: 35px; height: 35px; background: #333; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- CS2 Page -->
+        <section id="page-cs2" class="game-page active">
+            <div class="cs-header">
+                <h1 class="cs-title">CASE SIMULATOR</h1>
+                <p style="color: var(--text-muted);">Испытай удачу. Цена кейса: 250 монет.</p>
+            </div>
+
+            <div class="roulette-wrapper">
+                <div class="roulette-line"></div>
+                <div class="roulette-strip" id="cs-roulette"></div>
+            </div>
+            <div style="text-align: center; margin-bottom: 40px;">
+                <button class="filter-btn" style="background: var(--cs-color); color: #000; font-size: 18px; padding: 15px 40px;" onclick="spinRoulette()">
+                    <i class="fas fa-box-open"></i> ОТКРЫТЬ КЕЙС
+                </button>
+            </div>
+
+            <h2 style="font-family: var(--font-sub); text-transform: uppercase; margin-bottom: 20px; border-left: 4px solid var(--cs-color); padding-left: 15px;">Топ Скинов</h2>
+            <div class="skins-grid" id="cs-skins-grid"></div>
+        </section>
+
+        <!-- Dota 2 Page -->
+        <section id="page-dota2" class="game-page">
+            <h1 class="dota-title">HEROES GRID</h1>
+            
+            <div class="heroes-filters">
+                <button class="filter-btn active" onclick="filterHeroes('all')">Все</button>
+                <button class="filter-btn" onclick="filterHeroes('str')">Сила</button>
+                <button class="filter-btn" onclick="filterHeroes('agi')">Ловкость</button>
+                <button class="filter-btn" onclick="filterHeroes('int')">Интеллект</button>
+            </div>
+
+            <div class="heroes-grid" id="dota-heroes-grid"></div>
+        </section>
+
+        <!-- Rust Page -->
+        <section id="page-rust" class="game-page">
+            <h1 class="rust-title">BASE BUILDER</h1>
+            
+            <div class="rust-interface">
+                <div class="rust-tools">
+                    <div class="tool-item selected" onclick="selectTool('foundation', this)">
+                        <i class="fas fa-th"></i>
+                        <div>
+                            <div style="font-weight: 700;">Фундамент</div>
+                            <div style="font-size: 12px; color: #888;">50 Дерева</div>
+                        </div>
+                    </div>
+                    <div class="tool-item" onclick="selectTool('wall', this)">
+                        <i class="fas fa-border-all"></i>
+                        <div>
+                            <div style="font-weight: 700;">Стена</div>
+                            <div style="font-size: 12px; color: #888;">100 Дерева</div>
+                        </div>
+                    </div>
+                    <div class="tool-item" onclick="selectTool('doorway', this)">
+                        <i class="fas fa-door-open"></i>
+                        <div>
+                            <div style="font-weight: 700;">Дверной проем</div>
+                            <div style="font-size: 12px; color: #888;">75 Дерева</div>
+                        </div>
+                    </div>
+                    <div class="tool-item" onclick="selectTool('turret', this)">
+                        <i class="fas fa-crosshairs"></i>
+                        <div>
+                            <div style="font-weight: 700;">Турель</div>
+                            <div style="font-size: 12px; color: #888;">1000 Металла</div>
+                        </div>
+                    </div>
+                    <div class="tool-item" onclick="clearBase()" style="margin-top: auto; border-color: #f44336; color: #f44336;">
+                        <i class="fas fa-trash"></i>
+                        <div>Очистить базу</div>
+                    </div>
+                </div>
+                
+                <div class="rust-grid-container" id="rust-grid"></div>
+            </div>
+        </section>
+
+        <!-- TLOU Page -->
+        <section id="page-tlou" class="game-page">
+            <h1 class="tlou-title">SURVIVAL MODE</h1>
+            
+            <div class="tlou-game-area">
+                <div class="tlou-stats">
+                    <div>Здоровье: <span id="tlou-hp" style="color: #e74c3c">100</span>%</div>
+                    <div>Припасы: <span id="tlou-supplies" style="color: #f1c40f">0</span></div>
+                    <div>День: <span id="tlou-day">1</span></div>
+                </div>
+                <div class="tlou-log" id="tlou-log">
+                    > Система запущена...<br>
+                    > Выживание началось. Ищите припасы.<br>
+                </div>
+                <div class="tlou-actions">
+                    <button class="tlou-btn" onclick="tlouAction('scavenge')"><i class="fas fa-search"></i> Искать припасы</button>
+                    <button class="tlou-btn" onclick="tlouAction('rest')"><i class="fas fa-bed"></i> Отдохнуть (+HP)</button>
+                    <button class="tlou-btn" onclick="tlouAction('fight')"><i class="fas fa-skull"></i> Биться с зараженными</button>
+                    <button class="tlou-btn" onclick="tlouAction('sell')"><i class="fas fa-coins"></i> Продать припасы</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cyberpunk Page -->
+        <section id="page-cyberpunk" class="game-page">
+            <h1 class="cp-title">NETRUNNER HACK</h1>
+            
+            <div class="hack-terminal">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>ПРОТОКОЛ ВЗЛОМА: ICE_BREAKER_V9</span>
+                    <span>ВРЕМЯ: <span id="cp-timer">30</span>s</span>
+                </div>
+                <div style="height: 20px; background: #333; margin-bottom: 20px;">
+                    <div id="cp-progress" style="width: 0%; height: 100%; background: var(--cp-color); transition: width 0.2s;"></div>
+                </div>
+                <div style="text-align: center; margin-bottom: 10px;">ПОВТОРИТЕ ПОСЛЕДОВАТЕЛЬНОСТЬ:</div>
+                <div id="cp-sequence" style="font-size: 24px; letter-spacing: 5px; margin-bottom: 20px; min-height: 30px;">---</div>
+                
+                <div class="hack-grid" id="cp-grid">
+                    <!-- Generated by JS -->
+                </div>
+                <button class="filter-btn" style="width: 100%; margin-top: 20px; background: var(--cp-color); color: #000;" onclick="startHack()">ЗАПУСТИТЬ ВЗЛОМ (500 монет)</button>
+            </div>
+        </section>
+
+        <!-- Inventory Page -->
+        <section id="page-inventory" class="game-page">
+            <h1 style="font-family: var(--font-head); text-align: center; margin-bottom: 30px;">ТВОЙ СКЛАД</h1>
+            <div class="skins-grid" id="inventory-grid">
+                <p style="grid-column: 1/-1; text-align: center; color: #666;">Пусто...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Dota Heroes -->
+    <div class="modal-overlay" id="hero-modal">
+        <div class="modal-content">
+            <i class="fas fa-times close-modal" onclick="closeModal('hero-modal')"></i>
+            <h2 id="modal-hero-name" style="font-family: var(--font-head); margin-bottom: 10px; font-size: 28px;">Hero Name</h2>
+            <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                <img id="modal-hero-img" src="" style="width: 150px; border-radius: 8px; border: 2px solid #333;">
+                <div>
+                    <p style="color: #aaa; margin-bottom: 10px;">Основные атрибуты:</p>
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <span style="background: #333; padding: 5px 10px; border-radius: 4px;">Сила: <b id="modal-str">20</b></span>
+                        <span style="background: #333; padding: 5px 10px; border-radius: 4px;">Ловкость: <b id="modal-agi">20</b></span>
+                        <span style="background: #333; padding: 5px 10px; border-radius: 4px;">Интеллект: <b id="modal-int">20</b></span>
+                    </div>
+                    <p style="font-size: 14px; line-height: 1.5;">Описание героя будет здесь. Этот герой отлично подходит для керри позиции или саппорта в зависимости от сборки.</p>
+                </div>
+            </div>
+            <button class="filter-btn" style="width: 100%; background: var(--dota-color); border: none;">Выбрать героя</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ========================================== -->
+    <!-- НАЧАЛО СЕКЦИИ JS (ЛОГИКА И ДАННЫЕ)         -->
+    <!-- ========================================== -->
+    <script>
+        // --- 1. ГЛОБАЛЬНОЕ СОСТОЯНИЕ (STATE) ---
+        const AppState = {
+            balance: 10000,
+            inventory: [],
+            currentGame: 'cs2',
+            rust: { selectedTool: 'foundation', gridData: {} },
+            tlou: { hp: 100, supplies: 0, day: 1, alive: true },
+            cyberpunk: { sequence: [], input: [], isActive: false, timer: null }
+        };
+
+        // --- 2. БАЗЫ ДАННЫХ (DATA) ---
+        
+        // CS2 Data
+        const CS2_SKINS = [
+            { id: 1, name: "AK-47 | Asiimov", price: 4500, rarity: "pink", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0v73cjxP7c-ik4y0mvLwOq7c2D1SvpYg2r_H89Sm2lDsqUc4ZGygI46WclI8M1qGrFi_x-u6g5C8u5_Aynpg7yE8pSGKj3231g/360fx360f" },
+            { id: 2, name: "AWP | Dragon Lore", price: 150000, rarity: "red", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJD_9W7m5a0mvLwOq7c2D1SvpYg2r_H89Sm2lDsqUc4ZGygI46WclI8M1qGrFi_x-u6g5C8u5_Aynpg7yE8pSGKj3231g/360fx360f" },
+            { id: 3, name: "M4A4 | Howl", price: 120000, rarity: "red", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoor-mcjhnwMzcdD4b092lnYmGmOHLPr7Vn35cpsB0j7qZoNSh2Azmr0c4ZmD6do6QclI2YFmE-Fm9wL_n1pG8v57XiSw0cTJ8k90/360fx360f" },
+            { id: 4, name: "Karambit | Fade", price: 95000, rarity: "gold", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLwJf2-r3cjxP7c-ik4y0mvLwOq7c2D1SvpYg2r_H89Sm2lDsqUc4ZGygI46WclI8M1qGrFi_x-u6g5C8u5_Aynpg7yE8pSGKj3231g/360fx360f" },
+            { id: 5, name: "USP-S | Kill Confirmed", price: 3200, rarity: "red", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWhe5sN4mTEI6IzwjVbsqRI6NW2iI46QcVc2aVyGr1e9x-7ng5Pu75iY1zI97bhJsvQv/360fx360f" },
+            { id: 6, name: "Glock-18 | Water Elemental", price: 800, rarity: "pink", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0v73cjxP7c-ik4y0mvLwOq7c2D1SvpYg2r_H89Sm2lDsqUc4ZGygI46WclI8M1qGrFi_x-u6g5C8u5_Aynpg7yE8pSGKj3231g/360fx360f" },
+            { id: 7, name: "Desert Eagle | Blaze", price: 6500, rarity: "purple", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PLZTjlH_9mkgIaKqPv9NLPF2G0G7Z0p2r2X99WgjQbs_0c4NTrwI46QcVc2aVyGr1e9x-7ng5Pu75iY1zI97bhJsvQv/360fx360f" },
+            { id: 8, name: "P250 | Sand Dune", price: 10, rarity: "blue", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpopujwezhjxszYI2gS09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsZGHyd46QcVc2aVyGr1e9x-7ng5Pu75iY1zI97bhJsvQv/360fx360f" }
+        ];
+
+        const CS2_CASE_ITEMS = [
+            { name: "P250 | Sand Dune", price: 10, rarity: "blue" },
+            { name: "MP9 | Storm", price: 15, rarity: "blue" },
+            { name: "MAG-7 | Silver", price: 50, rarity: "purple" },
+            { name: "Glock-18 | Vogue", price: 400, rarity: "purple" },
+            { name: "USP-S | Cortex", price: 800, rarity: "pink" },
+            { name: "M4A1-S | Decimator", price: 2500, rarity: "red" },
+            { name: "AK-47 | Neon Rider", price: 3000, rarity: "red" },
+            { name: "Karambit | Lore", price: 85000, rarity: "gold" }
+        ];
+
+        // Dota 2 Data
+        const DOTA_HEROES = [
+            { id: 1, name: "Pudge", attr: "str", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png", str: 25, agi: 14, int: 14 },
+            { id: 2, name: "Anti-Mage", attr: "agi", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png", str: 23, agi: 24, int: 12 },
+            { id: 3, name: "Invoker", attr: "int", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png", str: 19, agi: 14, int: 16 },
+            { id: 4, name: "Crystal Maiden", attr: "int", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png", str: 19, agi: 16, int: 16 },
+            { id: 5, name: "Juggernaut", attr: "agi", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png", str: 20, agi: 20, int: 14 },
+            { id: 6, name: "Axe", attr: "str", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/axe.png", str: 25, agi: 20, int: 18 },
+            { id: 7, name: "Sniper", attr: "agi", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sniper.png", str: 19, agi: 27, int: 15 },
+            { id: 8, name: "Lion", attr: "int", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lion.png", str: 19, agi: 15, int: 18 },
+            { id: 9, name: "Earthshaker", attr: "str", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/earthshaker.png", str: 22, agi: 12, int: 16 },
+            { id: 10, name: "Phantom Assassin", attr: "agi", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png", str: 23, agi: 27, int: 15 },
+            { id: 11, name: "Shadow Fiend", attr: "agi", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png", str: 19, agi: 20, int: 18 },
+            { id: 12, name: "Zeus", attr: "int", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/zuus.png", str: 19, agi: 11, int: 22 }
+        ];
+
+        // Cyberpunk Hex Codes
+        const HEX_CODES = ['1A', '2B', '3C', '4D', '5E', '6F', '70', '89', 'AB', 'CD', 'EF', '00'];
+
+        // --- 3. ИНИЦИАЛИЗАЦИЯ (INIT) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            updateBalanceUI();
+            renderCSSkins();
+            renderDotaHeroes('all');
+            initRustGrid();
+            generateRoulettePreview();
+            initCyberpunkGrid();
+        });
+
+        // --- 4. НАВИГАЦИЯ (NAVIGATION) ---
+        function switchGame(gameId) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelector(`.nav-item[data-game="${gameId}"]`).classList.add('active');
+
+            document.querySelectorAll('.game-page').forEach(el => el.classList.remove('active'));
+            document.getElementById(`page-${gameId}`).classList.add('active');
+
+            const titles = {
+                'cs2': 'COUNTER-STRIKE 2',
+                'dota2': 'DOTA 2',
+                'rust': 'RUST SURVIVAL',
+                'tlou': 'THE LAST OF US',
+                'cyberpunk': 'CYBERPUNK 2077',
+                'inventory': 'INVENTORY'
+            };
+            document.getElementById('page-title').innerText = titles[gameId];
+            AppState.currentGame = gameId;
+        }
+
+        function updateBalanceUI() {
+            document.getElementById('user-balance').innerText = AppState.balance.toLocaleString();
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                <div>${message}</div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- 5. CS2 LOGIC ---
+        function renderCSSkins() {
+            const grid = document.getElementById('cs-skins-grid');
+            CS2_SKINS.forEach(skin => {
+                const el = document.createElement('div');
+                el.className = 'skin-item';
+                el.innerHTML = `
+                    <img src="${skin.img}" alt="${skin.name}">
+                    <div class="skin-name">${skin.name}</div>
+                    <div class="skin-price">${skin.price.toLocaleString()} ₽</div>
+                    <button class="filter-btn" style="margin-top: 10px; width: 100%; font-size: 12px;" onclick="buyItem(${skin.price}, '${skin.name}')">Купить</button>
+                `;
+                grid.appendChild(el);
+            });
+        }
+
+        function generateRoulettePreview() {
+            const strip = document.getElementById('cs-roulette');
+            strip.innerHTML = '';
+            for(let i=0; i<50; i++) {
+                const item = CS2_CASE_ITEMS[Math.floor(Math.random() * CS2_CASE_ITEMS.length)];
+                strip.appendChild(createRouletteCard(item));
+            }
+        }
+
+        function createRouletteCard(item) {
+            const div = document.createElement('div');
+            div.className = `cs-card rare-${item.rarity}`;
+            div.innerHTML = `
+                <i class="fas fa-gun" style="font-size: 40px; color: #555; margin-bottom: 10px;"></i>
+                <div style="font-size: 12px; font-weight: 700; color: #fff; text-align: center;">${item.name}</div>
+            `;
+            return div;
+        }
+
+        let isSpinning = false;
+        function spinRoulette() {
+            if (isSpinning) return;
+            if (AppState.balance < 250) { showToast('Недостаточно средств!', 'error'); return; }
+
+            isSpinning = true;
+            AppState.balance -= 250;
+            updateBalanceUI();
+
+            const strip = document.getElementById('cs-roulette');
+            strip.innerHTML = '';
+            strip.style.transition = 'none';
+            strip.style.transform = 'translateX(0)';
+
+            const winnerIndex = 45;
+            const winner = CS2_CASE_ITEMS[Math.floor(Math.random() * CS2_CASE_ITEMS.length)];
+            
+            for(let i=0; i<50; i++) {
+                let item = (i === winnerIndex) ? winner : CS2_CASE_ITEMS[Math.floor(Math.random() * CS2_CASE_ITEMS.length)];
+                strip.appendChild(createRouletteCard(item));
+            }
+
+            strip.offsetHeight; // Reflow
+
+            const cardWidth = 150;
+            const containerWidth = document.querySelector('.roulette-wrapper').offsetWidth;
+            const targetPos = -((winnerIndex * cardWidth) - (containerWidth / 2) + (cardWidth / 2));
+
+            strip.style.transition = 'transform 5s cubic-bezier(0.15, 0.9, 0.3, 1)';
+            strip.style.transform = `translateX(${targetPos}px)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                showToast(`Выпало: ${winner.name}!`);
+                AppState.inventory.push({ ...winner, game: 'cs2', img: 'https://via.placeholder.com/150?text=Skin' });
+                renderInventory();
+                generateRoulettePreview();
+            }, 5000);
+        }
+
+        function buyItem(price, name) {
+            if(AppState.balance >= price) {
+                AppState.balance -= price;
+                updateBalanceUI();
+                showToast(`Куплено: ${name}`);
+                AppState.inventory.push({ name: name, price: price, game: 'cs2', img: 'https://via.placeholder.com/150?text=Item' });
+                renderInventory();
+            } else { showToast('Не хватает денег!', 'error'); }
+        }
+
+        // --- 6. DOTA 2 LOGIC ---
+        function renderDotaHeroes(filter) {
+            const grid = document.getElementById('dota-heroes-grid');
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? DOTA_HEROES : DOTA_HEROES.filter(h => h.attr === filter);
+
+            filtered.forEach(hero => {
+                const el = document.createElement('div');
+                el.className = 'hero-card';
+                el.onclick = () => openHeroModal(hero);
+                el.innerHTML = `
+                    <img src="${hero.img}" alt="${hero.name}">
+                    <div class="hero-attr attr-${hero.attr}">
+                        <i class="fas fa-${hero.attr === 'str' ? 'fist-raised' : hero.attr === 'agi' ? 'wind' : 'brain'}"></i>
+                    </div>
+                `;
+                grid.appendChild(el);
+            });
+
+            document.querySelectorAll('.heroes-filters .filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.toLowerCase().includes(filter === 'all' ? 'все' : 
+                   filter === 'str' ? 'сила' : filter === 'agi' ? 'ловкость' : 'интеллект')) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function filterHeroes(attr) { renderDotaHeroes(attr); }
+
+        function openHeroModal(hero) {
+            document.getElementById('modal-hero-name').innerText = hero.name;
+            document.getElementById('modal-hero-img').src = hero.img;
+            document.getElementById('modal-str').innerText = hero.str;
+            document.getElementById('modal-agi').innerText = hero.agi;
+            document.getElementById('modal-int').innerText = hero.int;
+            document.getElementById('hero-modal').style.display = 'flex';
+        }
+
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        // --- 7. RUST LOGIC ---
+        function initRustGrid() {
+            const grid = document.getElementById('rust-grid');
+            grid.innerHTML = '';
+            for(let y=0; y<20; y++) {
+                for(let x=0; x<20; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'grid-cell';
+                    cell.dataset.x = x;
+                    cell.dataset.y = y;
+                    cell.onclick = () => placeBuilding(x, y, cell);
+                    grid.appendChild(cell);
+                }
+            }
+        }
+
+        function selectTool(tool, el) {
+            AppState.rust.selectedTool = tool;
+            document.querySelectorAll('.tool-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function placeBuilding(x, y, cell) {
+            const key = `${x},${y}`;
+            if(AppState.rust.gridData[key]) {
+                delete AppState.rust.gridData[key];
+                cell.className = 'grid-cell';
+                showToast('Постройка удалена');
+            } else {
+                AppState.rust.gridData[key] = AppState.rust.selectedTool;
+                cell.classList.add(AppState.rust.selectedTool);
+                showToast(`Построено: ${AppState.rust.selectedTool}`);
+            }
+        }
+
+        function clearBase() {
+            AppState.rust.gridData = {};
+            initRustGrid();
+            showToast('База снесена');
+        }
+
+        // --- 8. TLOU LOGIC ---
+        function tlouAction(action) {
+            if(!AppState.tlou.alive) {
+                showToast('Вы погибли. Обновите страницу.', 'error');
+                return;
+            }
+
+            const log = document.getElementById('tlou-log');
+            let msg = "";
+            let reward = 0;
+
+            if(action === 'scavenge') {
+                const found = Math.floor(Math.random() * 5) + 1;
+                AppState.tlou.supplies += found;
+                msg = `> Найдено припасов: ${found}`;
+                // Chance to lose HP
+                if(Math.random() > 0.7) {
+                    AppState.tlou.hp -= 10;
+                    msg += "\n> Вас укусил зараженный! -10 HP";
+                }
+            } else if (action === 'rest') {
+                AppState.tlou.hp = Math.min(100, AppState.tlou.hp + 20);
+                AppState.tlou.day++;
+                msg = `> Вы отдохнули. День ${AppState.tlou.day}. +20 HP`;
+            } else if (action === 'fight') {
+                if(Math.random() > 0.4) {
+                    const loot = Math.floor(Math.random() * 10) + 5;
+                    AppState.tlou.supplies += loot;
+                    msg = `> Победа! Найдено лута: ${loot}`;
+                } else {
+                    AppState.tlou.hp -= 30;
+                    msg = `> Поражение! Вас сильно ранили. -30 HP`;
+                }
+            } else if (action === 'sell') {
+                if(AppState.tlou.supplies > 0) {
+                    const earned = AppState.tlou.supplies * 10;
+                    AppState.balance += earned;
+                    msg = `> Продано припасов на ${earned} монет.`;
+                    AppState.tlou.supplies = 0;
+                    updateBalanceUI();
+                } else {
+                    msg = `> Нечего продавать.`;
+                }
+            }
+
+            log.innerHTML += msg + "<br>";
+            log.scrollTop = log.scrollHeight;
+            
+            document.getElementById('tlou-hp').innerText = AppState.tlou.hp;
+            document.getElementById('tlou-supplies').innerText = AppState.tlou.supplies;
+            document.getElementById('tlou-day').innerText = AppState.tlou.day;
+
+            if(AppState.tlou.hp <= 0) {
+                AppState.tlou.alive = false;
+                log.innerHTML += "<br><strong style='color:red'>ВЫ ПОГИБЛИ. ИГРА ОКОНЧЕНА.</strong>";
+                showToast('Вы погибли в режиме выживания!', 'error');
+            }
+        }
+
+        // --- 9. CYBERPUNK LOGIC ---
+        function initCyberpunkGrid() {
+            const grid = document.getElementById('cp-grid');
+            grid.innerHTML = '';
+            HEX_CODES.forEach(code => {
+                const btn = document.createElement('button');
+                btn.className = 'hex-btn';
+                btn.innerText = code;
+                btn.onclick = () => handleHexClick(code, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function startHack() {
+            if(AppState.balance < 500) { showToast('Нужно 500 монет!', 'error'); return; }
+            if(AppState.cyberpunk.isActive) return;
+
+            AppState.balance -= 500;
+            updateBalanceUI();
+            AppState.cyberpunk.isActive = true;
+            AppState.cyberpunk.sequence = [];
+            AppState.cyberpunk.input = [];
+            
+            // Generate sequence of 5
+            for(let i=0; i<5; i++) {
+                AppState.cyberpunk.sequence.push(HEX_CODES[Math.floor(Math.random() * HEX_CODES.length)]);
+            }
+            
+            document.getElementById('cp-sequence').innerText = AppState.cyberpunk.sequence.join(' ');
+            document.getElementById('cp-progress').style.width = '0%';
+            
+            // Reset buttons
+            document.querySelectorAll('.hex-btn').forEach(b => {
+                b.classList.remove('active', 'solved', 'wrong');
+                b.disabled = false;
+            });
+
+            let timeLeft = 30;
+            document.getElementById('cp-timer').innerText = timeLeft;
+            
+            AppState.cyberpunk.timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('cp-timer').innerText = timeLeft;
+                if(timeLeft <= 0) {
+                    endHack(false);
+                }
+            }, 1000);
+        }
+
+        function handleHexClick(code, btn) {
+            if(!AppState.cyberpunk.isActive) return;
+            
+            const currentIndex = AppState.cyberpunk.input.length;
+            const expected = AppState.cyberpunk.sequence[currentIndex];
+
+            if(code === expected) {
+                btn.classList.add('solved');
+                btn.disabled = true;
+                AppState.cyberpunk.input.push(code);
+                
+                const progress = ((currentIndex + 1) / 5) * 100;
+                document.getElementById('cp-progress').style.width = `${progress}%`;
+
+                if(AppState.cyberpunk.input.length === 5) {
+                    endHack(true);
+                }
+            } else {
+                btn.classList.add('wrong');
+                endHack(false);
+            }
+        }
+
+        function endHack(win) {
+            clearInterval(AppState.cyberpunk.timer);
+            AppState.cyberpunk.isActive = false;
+            document.querySelectorAll('.hex-btn').forEach(b => b.disabled = true);
+            
+            if(win) {
+                const reward = 2000;
+                AppState.balance += reward;
+                updateBalanceUI();
+                showToast(`Взлом успешен! Награда: ${reward}`, 'success');
+                document.getElementById('cp-sequence').innerText = "ДОСТУП РАЗРЕШЕН";
+                document.getElementById('cp-sequence').style.color = "#0f0";
+            } else {
+                showToast('Взлом провален. Протокол заблокирован.', 'error');
+                document.getElementById('cp-sequence').innerText = "ДОСТУП ЗАПРЕЩЕН";
+                document.getElementById('cp-sequence').style.color = "#f00";
+            }
+        }
+
+        // --- 10. INVENTORY LOGIC ---
+        function renderInventory() {
+            const grid = document.getElementById('inventory-grid');
+            if(AppState.inventory.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #666;">Пусто...</p>';
+                return;
+            }
+            grid.innerHTML = '';
+            AppState.inventory.forEach((item, index) => {
+                const el = document.createElement('div');
+                el.className = 'skin-item';
+                el.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="skin-name">${item.name}</div>
+                    <div class="skin-price" style="color: #fff;">${item.game.toUpperCase()}</div>
+                    <button class="filter-btn" style="margin-top: 10px; width: 100%; font-size: 12px; background: #f44336; border-color: #f44336;" onclick="sellItem(${index})">Продать</button>
+                `;
+                grid.appendChild(el);
+            });
+        }
+
+        function sellItem(index) {
+            const item = AppState.inventory[index];
+            const sellPrice = item.price ? Math.floor(item.price * 0.5) : 50;
+            AppState.balance += sellPrice;
+            AppState.inventory.splice(index, 1);
+            updateBalanceUI();
+            renderInventory();
+            showToast(`Продано за ${sellPrice}`);
+        }
+
+    </script>
+    <!-- КОНЕЦ СЕКЦИИ JS -->
+</body>
+</html>
